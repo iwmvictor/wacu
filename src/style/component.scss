@@ -1,0 +1,141 @@
+$primary-color: #2f6b4f;
+$accent-color: #c7a68a;
+$light-color: #f3f0ea;
+$white-color: #ffffff;
+$black-color: #1a1a1a;
+$dark-color: #232323;
+$border-color: #2c2c2c;
+$transition: 0.4s cubic-bezier(0.22, 0.78, 0.45, 1.02);
+
+.footer {
+  width: 100%;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  padding: 3rem 0;
+  position: sticky;
+  background: $black-color;
+
+  .content {
+    width: 100%;
+    gap: 3rem;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+
+    .top__content {
+      gap: 2rem;
+      display: flex;
+      position: relative;
+      align-items: flex-start;
+      justify-content: space-between;
+
+      .div_l {
+        gap: 1rem;
+        display: flex;
+        max-width: 360px;
+        flex-direction: column;
+        align-items: flex-start;
+
+        a {
+          display: flex;
+          height: 3rem;
+          align-items: center;
+          justify-content: center;
+          transition: $transition;
+
+          img { height: 100%; width: auto; }
+
+          &:hover {
+            padding: 0.4rem;
+            border-radius: 1rem;
+            background: $dark-color;
+          }
+        }
+
+        p {
+          color: $light-color;
+          font-weight: 400;
+          opacity: 0.7;
+
+          &.copy {
+            margin-top: 2rem;
+            opacity: 1;
+            font-weight: 300;
+            user-select: none;
+          }
+        }
+      }
+
+      .div_r {
+        gap: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        position: relative;
+
+        ul {
+          gap: 0.2rem;
+          display: flex;
+          align-items: flex-start;
+          flex-direction: column;
+
+          a {
+            display: flex;
+            position: relative;
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.8;
+            padding: 0.2rem 0;
+            transition: $transition;
+
+            &::before {
+              content: "";
+              position: absolute;
+              bottom: 0;
+              left: 0;
+              width: 100%;
+              height: 1px;
+              background: $accent-color;
+              transform: scaleX(0);
+              transform-origin: right;
+              transition: transform 1s ease-in-out;
+            }
+
+            &:hover {
+              color: $white-color;
+              opacity: 1;
+
+              &::before {
+                transform: scaleX(1);
+                transform-origin: left;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .bottom__content {
+      width: 100%;
+      height: auto;
+      position: relative;
+
+      img { width: 100%; }
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to top,
+          $black-color,
+          rgba($black-color, 0.8),
+          rgba($black-color, 0.6)
+        );
+      }
+    }
+  }
+}
